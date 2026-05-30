@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Randy Godfrey — Data Governance Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0D1F3C;
+    --navy-mid: #1A3358;
+    --blue: #1E5FA8;
+    --blue-light: #2E7DD1;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --cream: #F7F4EE;
+    --white: #FFFFFF;
+    --gray: #8A8F99;
+    --gray-light: #E8EBF0;
+    --text: #1A1F2E;
+    --text-mid: #4A5068;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(13,31,60,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--white); letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(255,255,255,0.7);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 6rem 6rem;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.2em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--gold);
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 900; line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .hero-name .last { color: var(--gold); display: block; }
+  .hero-title {
+    font-size: 1.05rem; font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.05em;
+    margin-bottom: 2.5rem;
+    border-left: 2px solid var(--gold);
+    padding-left: 1rem;
+    line-height: 1.7;
+  }
+  .hero-statement {
+    font-size: 1.15rem; font-weight: 400;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 3rem;
+  }
+  .hero-statement em {
+    font-style: normal; color: var(--gold-light);
+    font-weight: 500;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 600; font-size: 0.85rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    font-weight: 500; font-size: 0.85rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-right {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 6rem 6rem 4rem;
+    position: relative; z-index: 2;
+  }
+  .metrics-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .metric-cell {
+    background: rgba(13,31,60,0.8);
+    padding: 2rem 1.75rem;
+    transition: background 0.2s;
+  }
+  .metric-cell:hover { background: rgba(26,51,88,0.9); }
+  .metric-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .metric-label {
+    font-size: 0.78rem; font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.06em; text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0.5rem; z-index: 2;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.3); text-transform: uppercase;
+  }
+  .hero-scroll svg { color: rgba(255,255,255,0.3); }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── PHILOSOPHY ── */
+  #philosophy {
+    background: var(--white);
+    padding: 7rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  #philosophy::before {
+    content: 'GOVERNANCE';
+    position: absolute; top: -1rem; right: -1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 12rem; font-weight: 900;
+    color: rgba(13,31,60,0.03);
+    pointer-events: none; user-select: none;
+    white-space: nowrap;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.2em;
+    color: var(--blue); text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 24px; height: 1px; background: var(--blue);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700; color: var(--navy);
+    line-height: 1.15; margin-bottom: 3rem;
+  }
+  .philosophy-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start;
+  }
+  .philosophy-text p {
+    font-size: 1.05rem; line-height: 1.85;
+    color: var(--text-mid); margin-bottom: 1.5rem;
+  }
+  .philosophy-text p strong { color: var(--navy); font-weight: 600; }
+  .philosophy-text .pullquote {
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.5rem;
+    margin: 2rem 0;
+    background: var(--cream);
+  }
+  .pullquote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem !important; font-style: italic;
+    color: var(--navy) !important; margin: 0 !important;
+    line-height: 1.6 !important;
+  }
+  .pillars { display: flex; flex-direction: column; gap: 1.25rem; }
+  .pillar {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+    padding: 1.5rem;
+    border: 1px solid var(--gray-light);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .pillar:hover {
+    border-color: var(--blue);
+    box-shadow: 0 4px 20px rgba(30,95,168,0.08);
+  }
+  .pillar-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--gold); font-weight: 500;
+  }
+  .pillar-content h4 {
+    font-size: 0.9rem; font-weight: 600;
+    color: var(--navy); margin-bottom: 0.35rem;
+    letter-spacing: 0.02em;
+  }
+  .pillar-content p {
+    font-size: 0.85rem; line-height: 1.6;
+    color: var(--text-mid); margin: 0 !important;
+  }
+
+  /* ── PROJECTS ── */
+  #projects {
+    background: var(--cream);
+    padding: 7rem 0;
+  }
+  .projects-header { margin-bottom: 3.5rem; }
+  .project-card {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    margin-bottom: 1.5rem;
+    display: grid; grid-template-columns: 280px 1fr;
+    transition: box-shadow 0.2s;
+    overflow: hidden;
+  }
+  .project-card:hover {
+    box-shadow: 0 8px 40px rgba(13,31,60,0.1);
+  }
+  .project-sidebar {
+    background: var(--navy);
+    padding: 2.5rem 2rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .project-client {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--white); line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .project-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.5rem; }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.08em;
+    padding: 0.25rem 0.6rem;
+    background: rgba(201,168,76,0.15);
+    color: var(--gold-light);
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+  .project-body { padding: 2.5rem 3rem; }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--navy); margin-bottom: 0.5rem;
+  }
+  .project-role {
+    font-size: 0.82rem; color: var(--blue);
+    font-weight: 500; margin-bottom: 1.25rem;
+    letter-spacing: 0.02em;
+  }
+  .project-body p {
+    font-size: 0.92rem; line-height: 1.75;
+    color: var(--text-mid); margin-bottom: 1rem;
+  }
+  .project-outcomes { list-style: none; margin-top: 1rem; }
+  .project-outcomes li {
+    font-size: 0.88rem; line-height: 1.6;
+    color: var(--text-mid);
+    padding: 0.4rem 0 0.4rem 1.25rem;
+    position: relative;
+    border-bottom: 1px solid var(--gray-light);
+  }
+  .project-outcomes li:last-child { border-bottom: none; }
+  .project-outcomes li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--blue); font-weight: 600;
+  }
+  .project-outcomes li strong { color: var(--navy); }
+
+  /* ── THOUGHT LEADERSHIP ── */
+  #thought-leadership {
+    background: var(--navy);
+    padding: 7rem 0;
+    position: relative; overflow: hidden;
+  }
+  #thought-leadership::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  #thought-leadership .section-label { color: var(--gold); }
+  #thought-leadership .section-label::before { background: var(--gold); }
+  #thought-leadership .section-title { color: var(--white); }
+  .tl-intro {
+    font-size: 1rem; line-height: 1.8;
+    color: rgba(255,255,255,0.6);
+    max-width: 680px; margin-bottom: 3.5rem;
+  }
+  .tl-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; background: rgba(201,168,76,0.1);
+    margin-bottom: 3rem;
+  }
+  .tl-card {
+    background: var(--navy);
+    padding: 2.5rem 2rem;
+    border-top: 2px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative; z-index: 1;
+  }
+  .tl-card:hover {
+    border-top-color: var(--gold);
+    background: var(--navy-mid);
+  }
+  .tl-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--gold);
+    letter-spacing: 0.15em; margin-bottom: 1.25rem;
+  }
+  .tl-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--white); margin-bottom: 0.75rem;
+    line-height: 1.35;
+  }
+  .tl-card p {
+    font-size: 0.85rem; line-height: 1.7;
+    color: rgba(255,255,255,0.5);
+  }
+  .tl-speaking {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 2.5rem 3rem;
+  }
+  .tl-speaking h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+  .tl-speaking p {
+    font-size: 0.92rem; line-height: 1.75;
+    color: rgba(255,255,255,0.6);
+    max-width: 700px; margin-bottom: 1.5rem;
+  }
+  .topics-list {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+  }
+  .topic-chip {
+    font-size: 0.8rem; font-weight: 500;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light);
+    background: rgba(201,168,76,0.05);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--white);
+    padding: 7rem 0;
+  }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: start;
+  }
+  .contact-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    font-weight: 700; color: var(--navy);
+    line-height: 1.2; margin-bottom: 1.5rem;
+  }
+  .contact-left p {
+    font-size: 1rem; line-height: 1.8;
+    color: var(--text-mid); margin-bottom: 2rem;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--gray-light);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-item:hover {
+    border-color: var(--blue);
+    background: rgba(30,95,168,0.03);
+  }
+  .contact-item-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+  }
+  .contact-item-text { display: flex; flex-direction: column; }
+  .contact-item-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.12em;
+    color: var(--gray); text-transform: uppercase;
+  }
+  .contact-item-value {
+    font-size: 0.92rem; font-weight: 500;
+    color: var(--navy);
+  }
+  .availability {
+    background: var(--navy);
+    padding: 2.5rem;
+  }
+  .availability h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--white);
+    margin-bottom: 1.25rem;
+  }
+  .avail-item {
+    display: flex; justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    font-size: 0.85rem;
+  }
+  .avail-item:last-child { border-bottom: none; }
+  .avail-label { color: rgba(255,255,255,0.5); }
+  .avail-value { color: var(--white); font-weight: 500; }
+  .avail-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    padding: 0.2rem 0.6rem;
+    background: rgba(46,209,100,0.15);
+    color: #4DDB80;
+    border: 1px solid rgba(46,209,100,0.25);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 2rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: rgba(255,255,255,0.3);
+    letter-spacing: 0.08em;
+  }
+  footer .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem; color: rgba(255,255,255,0.4);
+  }
+  footer .footer-brand span { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 8rem 2rem 3rem; }
+    .hero-right { padding: 2rem 2rem 5rem; }
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+    .philosophy-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .project-card { grid-template-columns: 1fr; }
+    .tl-grid { grid-template-columns: 1fr; }
+    .container { padding: 0 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+    .tl-speaking { padding: 1.5rem; }
+  }
+
+  /* ── CAPABILITIES ── */
+  #capabilities {
+    background: var(--navy);
+    padding: 6rem 0;
+    position: relative; overflow: hidden;
+  }
+  #capabilities::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  #capabilities .section-label { color: var(--gold); }
+  #capabilities .section-label::before { background: var(--gold); }
+  #capabilities .section-title { color: var(--white); margin-bottom: 1rem; }
+  .caps-intro {
+    font-size: 1rem; line-height: 1.8;
+    color: rgba(255,255,255,0.55);
+    max-width: 640px; margin-bottom: 3.5rem;
+  }
+  .caps-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; background: rgba(201,168,76,0.1);
+  }
+  .caps-col {
+    background: var(--navy);
+    padding: 2.5rem 2rem;
+    border-top: 3px solid transparent;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .caps-col:hover { background: var(--navy-mid); border-top-color: var(--gold); }
+  .caps-col-icon {
+    width: 44px; height: 44px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+    color: var(--gold);
+  }
+  .caps-col h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--white); margin-bottom: 0.5rem;
+  }
+  .caps-col .caps-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.1em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+  .caps-col p {
+    font-size: 0.85rem; line-height: 1.7;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1.25rem;
+  }
+  .caps-skills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .caps-skill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.06em;
+    padding: 0.25rem 0.6rem;
+    background: rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  @media (max-width: 900px) {
+    .caps-grid { grid-template-columns: 1fr; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Randy <span>Godfrey</span></div>
+  <ul class="nav-links">
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#thought-leadership">Perspectives</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Data Governance Leader</div>
+    <h1 class="hero-name">Randy<span class="last">Godfrey</span></h1>
+    <div class="hero-title">
+      Enterprise Data Governance  ·  Data Management  ·  Program Leadership<br/>
+      Process Excellence  ·  Healthcare IT  ·  CDO Advisory
+    </div>
+    <p class="hero-statement">
+      I build governance programs that <em>actually get adopted</em> —
+      frameworks designed to drive business value, not satisfy compliance checklists.
+      25 years. Measurable ROI. From the architecture up.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Start a Conversation</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="metrics-grid">
+      <div class="metric-cell">
+        <div class="metric-number">$4M</div>
+        <div class="metric-label">Savings on $1.4M Investment<br/>Consumer Analytics</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-number">$21M</div>
+        <div class="metric-label">Process Savings<br/>Florida Power &amp; Light</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-number">$40M</div>
+        <div class="metric-label">Client Savings Supported<br/>North Highland / AT&amp;T</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-number">25+</div>
+        <div class="metric-label">Years Enterprise<br/>Data Leadership</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-number">135+</div>
+        <div class="metric-label">SMEs Coordinated<br/>WellPoint EDW</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-number">35M+</div>
+        <div class="metric-label">Members Served<br/>Anthem / Elevance</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="container">
+    <div class="section-label">Philosophy</div>
+    <h2 class="section-title">Governance That Earns Its Seat<br/>at the Business Table</h2>
+    <div class="philosophy-grid fade-up">
+      <div class="philosophy-text">
+        <p>
+          Most governance programs fail before they start. They're designed to satisfy auditors,
+          check regulatory boxes, and produce documentation that no one reads. The result is
+          a governance function that the business tolerates rather than trusts.
+        </p>
+        <div class="pullquote">
+          <p>"A governance framework that doesn't generate business value isn't governance — it's overhead."</p>
+        </div>
+        <p>
+          My approach is different. I build governance programs anchored to
+          <strong>a single high-value business outcome</strong> — what I call the
+          Minimally Viable Governance Product. Prove value fast, earn adoption,
+          then expand. The frameworks that stick are the ones the business
+          asked for, not the ones imposed on it.
+        </p>
+        <p>
+          With an Industrial Engineering foundation in Lean, Six Sigma, and
+          Process Re-engineering, I treat governance as a <strong>delivery problem</strong>,
+          not a policy problem. That distinction is everything.
+        </p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-icon">01</div>
+          <div class="pillar-content">
+            <h4>Value Before Compliance</h4>
+            <p>Frame every governance initiative around a measurable business outcome first. Compliance is the floor, not the ceiling.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">02</div>
+          <div class="pillar-content">
+            <h4>Lean Activation Model</h4>
+            <p>Start with one high-value report or domain. Prove the model. Scale with earned credibility, not mandates.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">03</div>
+          <div class="pillar-content">
+            <h4>AI Requires Governed Foundations</h4>
+            <p>AI models are only as trustworthy as the data and governance controls behind them. Governance is the prerequisite for responsible AI at scale.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">04</div>
+          <div class="pillar-content">
+            <h4>Architect for Adoption</h4>
+            <p>The best governance framework is the one that gets used. Design for the people who have to live inside it, not the people who sign off on it.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">05</div>
+          <div class="pillar-content">
+            <h4>Risk Has a Competitive Dimension</h4>
+            <p>Data sharing governance must address competitive risk, not just privacy and security. Third parties can be partners and threats simultaneously.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CAPABILITIES -->
+<section id="capabilities">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="section-label">Capabilities</div>
+    <h2 class="section-title">What I Bring to the Table</h2>
+    <p class="caps-intro">
+      Data governance is the primary lens — but the depth behind it spans data management,
+      enterprise program delivery, and process excellence. These are the capabilities
+      that make governance programs actually work.
+    </p>
+    <div class="caps-grid fade-up">
+
+      <div class="caps-col">
+        <div class="caps-col-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        <h3>Data Management</h3>
+        <div class="caps-sub">Architecture · Quality · Lineage · Metadata</div>
+        <p>25 years of hands-on data architecture across healthcare payers, telecom, manufacturing, and financial services. From logical modeling to production governance — and personally building AI-integrated tooling.</p>
+        <div class="caps-skills">
+          <span class="caps-skill">Data Architecture</span>
+          <span class="caps-skill">Erwin / ERD</span>
+          <span class="caps-skill">Data Vault</span>
+          <span class="caps-skill">Star Schema</span>
+          <span class="caps-skill">Metadata &amp; Lineage</span>
+          <span class="caps-skill">Data Quality</span>
+          <span class="caps-skill">OneTrust</span>
+          <span class="caps-skill">HL7 Standards</span>
+          <span class="caps-skill">Informatica</span>
+          <span class="caps-skill">Kafka</span>
+          <span class="caps-skill">Azure Synapse</span>
+          <span class="caps-skill">Teradata</span>
+          <span class="caps-skill">IBM DB2</span>
+          <span class="caps-skill">Hadoop</span>
+          <span class="caps-skill">Snowflake</span>
+          <span class="caps-skill">OpenAI API</span>
+        </div>
+      </div>
+
+      <div class="caps-col">
+        <div class="caps-col-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+        </div>
+        <h3>Program Leadership</h3>
+        <div class="caps-sub">Delivery · Agile · AI Operationalization</div>
+        <p>14 years directing enterprise-scale programs at Anthem/Elevance covering claims, member services, clinical systems, and AI-driven engagement for 35M+ members. Multi-million dollar portfolios, concurrent workstreams, cross-functional escalation.</p>
+        <div class="caps-skills">
+          <span class="caps-skill">PMP</span>
+          <span class="caps-skill">PMI-ACP</span>
+          <span class="caps-skill">SAFe</span>
+          <span class="caps-skill">Agile / Lean-Agile</span>
+          <span class="caps-skill">MS Project</span>
+          <span class="caps-skill">JIRA Admin</span>
+          <span class="caps-skill">Confluence</span>
+          <span class="caps-skill">AI Operationalization</span>
+          <span class="caps-skill">Predictive Analytics</span>
+          <span class="caps-skill">Next Best Action</span>
+          <span class="caps-skill">Risk Management</span>
+          <span class="caps-skill">Executive Stakeholders</span>
+          <span class="caps-skill">Pre-Sales</span>
+          <span class="caps-skill">Budget Governance</span>
+        </div>
+      </div>
+
+      <div class="caps-col">
+        <div class="caps-col-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Process Excellence</h3>
+        <div class="caps-sub">Lean · Six Sigma · Re-engineering · TQM</div>
+        <p>Industrial Engineering foundation applied as a delivery methodology throughout a 25-year career. $21M in process savings at Florida Power &amp; Light. TQM across IBM global manufacturing. The discipline behind every governance framework that sticks.</p>
+        <div class="caps-skills">
+          <span class="caps-skill">Six Sigma Green Belt</span>
+          <span class="caps-skill">Lean / Lean-Agile</span>
+          <span class="caps-skill">TQM</span>
+          <span class="caps-skill">Process Re-engineering</span>
+          <span class="caps-skill">Root Cause Analysis</span>
+          <span class="caps-skill">ISO Standards</span>
+          <span class="caps-skill">Continuous Improvement</span>
+          <span class="caps-skill">Value Stream Mapping</span>
+          <span class="caps-skill">FMEA</span>
+          <span class="caps-skill">Georgia Tech IE</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="projects-header">
+      <div class="section-label">Selected Work</div>
+      <h2 class="section-title">Key Governance &amp; Analytics Projects</h2>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-sidebar">
+        <div>
+          <div class="project-client">Harley-Davidson</div>
+          <div class="project-period">2024 – 2025  ·  Remote</div>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Framework Design</span>
+          <span class="tag">AI Metadata Tool</span>
+          <span class="tag">Vendor RFP</span>
+          <span class="tag">Azure Synapse</span>
+          <span class="tag">IBM DB2</span>
+          <span class="tag">Lean/Agile</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Enterprise Data Governance Framework</div>
+        <div class="project-role">Data Governance Architect  ·  Collective Insights</div>
+        <p>Designed and delivered the first enterprise data governance program in Harley-Davidson's history across Customer and Finance domains — spanning foundational architecture, pilot, and enterprise expansion phases using a Lean/Agile delivery model.</p>
+        <p>Led full RFP and vendor selection for metadata, lineage, and data quality tooling across Azure Synapse and IBM DB2. Personally built an OpenAI API-integrated Python tool using prompt engineering to auto-generate metadata definitions — the first AI operationalization within a governance context at this client.</p>
+        <ul class="project-outcomes">
+          <li>First enterprise governance framework delivered across Customer and Finance domains</li>
+          <li>AI-powered metadata tool accelerated documentation in a data-light environment</li>
+          <li>Vendor selection completed with scored recommendations enabling informed tooling investment</li>
+          <li><strong>MVGP model established</strong> as a repeatable adoption pattern across future domain expansions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-sidebar">
+        <div>
+          <div class="project-client">IHG</div>
+          <div class="project-period">2025  ·  Remote</div>
+        </div>
+        <div class="project-tags">
+          <span class="tag">OneTrust</span>
+          <span class="tag">Third-Party Risk</span>
+          <span class="tag">Competitive Risk</span>
+          <span class="tag">Full Lifecycle</span>
+          <span class="tag">Data Sharing Policy</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Strategic Third-Party Data Sharing Governance</div>
+        <div class="project-role">Data Governance Consultant  ·  Independent Contract</div>
+        <p>Identified a critical gap in IHG's governance approach — existing privacy and security criteria failed to address competitive risk from third parties serving simultaneous partner and competitor roles. No mechanism existed to trigger deeper strategic review for high-risk data sharing decisions.</p>
+        <p>Conducted stakeholder interviews across BISO, Data Security, and Privacy functions. Designed and deployed a multilayer strategic screening questionnaire embedded within existing OneTrust workflows — delivering the complete process from assessment through deployment within a single focused engagement.</p>
+        <ul class="project-outcomes">
+          <li><strong>Critical competitive risk gap identified and closed</strong> — invisible to existing privacy/security frameworks</li>
+          <li>Full governance lifecycle delivered within a focused engagement</li>
+          <li>Zero new tooling required — embedded within existing OneTrust workflows</li>
+          <li>Training materials deployed enabling sustained operation by IHG team</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-sidebar">
+        <div>
+          <div class="project-client">Anthem</div>
+          <div class="project-period">2010 – 2019  ·  Remote</div>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Data Quality</span>
+          <span class="tag">Hadoop Governance</span>
+          <span class="tag">AI Analytics</span>
+          <span class="tag">Healthcare IT</span>
+          <span class="tag">$4M ROI</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Consumer Analytics Governance &amp; Care Management Integration</div>
+        <div class="project-role">Technical Program Manager  ·  Anthem (Permanent)</div>
+        <p>Established governance and data quality standards for Hadoop analytics environments supporting Data Scientists building predictive models and Next Best Action algorithms for Care and Disease Management programs. Governance controls were foundational to achieving program ROI.</p>
+        <ul class="project-outcomes">
+          <li><strong>$4M in documented cost savings on a $1.4M investment</strong></li>
+          <li>Enterprise Hadoop governance framework sustained across a 9-year program tenure</li>
+          <li>Predictive analytics and NBA models operationalized with governed data pipelines</li>
+          <li>BCBS plan governance standards defined enabling cross-plan analytics partnerships</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <div class="project-sidebar">
+        <div>
+          <div class="project-client">WellPoint</div>
+          <div class="project-period">2007 – 2009  ·  Atlanta, GA</div>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Erwin Modeling</span>
+          <span class="tag">Info Quality</span>
+          <span class="tag">135+ SMEs</span>
+          <span class="tag">Teradata</span>
+          <span class="tag">Metadata Mgmt</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Teradata EDW Re-Engineering &amp; Information Quality Program</div>
+        <div class="project-role">Technical Program Manager  ·  Pyramid Consulting → WellPoint</div>
+        <p>Spearheaded EDW re-engineering using Erwin, coordinating 135+ subject matter experts across Claims, Membership, Product/Benefits, Provider, and Chart of Accounts domains. Led the enterprise Information Quality initiative defining governance architecture, data quality frameworks, and metadata management standards.</p>
+        <ul class="project-outcomes">
+          <li><strong>135+ SMEs coordinated</strong> across five enterprise data domains</li>
+          <li>Complete governed data model artifacts delivered for all core domains</li>
+          <li>Information Quality governance architecture established as enterprise standard</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THOUGHT LEADERSHIP -->
+<section id="thought-leadership">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="section-label">Perspectives</div>
+    <h2 class="section-title">Points of View</h2>
+    <p class="tl-intro">
+      These are the governance and data leadership questions I think about most —
+      and where I believe the field needs to move. Available for speaking engagements,
+      panel discussions, and advisory conversations.
+    </p>
+    <div class="tl-grid fade-up">
+      <div class="tl-card">
+        <div class="tl-number">01 — GOVERNANCE</div>
+        <h3>The MVGP Model: Governance Adoption Through Business Value</h3>
+        <p>Why the first governance win should be a single high-value report — and how Lean activation beats enterprise mandates every time.</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-number">02 — AI GOVERNANCE</div>
+        <h3>AI Without Governed Data Is a Liability, Not an Asset</h3>
+        <p>The organizations racing to deploy AI without governed data foundations are building on sand. What the CDO needs to establish first.</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-number">03 — RISK</div>
+        <h3>The Competitor in Your Data Sharing Workflow</h3>
+        <p>Privacy and security criteria alone don't address competitive risk. How governance must evolve for a world where your partners are also your competitors.</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-number">04 — HEALTHCARE</div>
+        <h3>Data Governance as a Clinical Outcome Driver</h3>
+        <p>In healthcare, poor data governance isn't a technology problem — it's a patient risk. How payers and providers can align governance to clinical value.</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-number">05 — STRATEGY</div>
+        <h3>What the CDO Role Actually Requires in 2026</h3>
+        <p>Beyond data catalogs and stewardship committees — the organizational authority, business alignment, and AI fluency a modern Chief Data Officer needs.</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-number">06 — DELIVERY</div>
+        <h3>Lean as a Governance Delivery Methodology</h3>
+        <p>Six Sigma and Process Re-engineering built for manufacturing apply directly to governance program delivery. The discipline that makes frameworks stick.</p>
+      </div>
+    </div>
+    <div class="tl-speaking fade-up">
+      <h3>Speaking &amp; Advisory Topics</h3>
+      <p>Available for conference presentations, executive roundtables, podcast conversations, and advisory engagements across data governance, AI operationalization, and healthcare data strategy.</p>
+      <div class="topics-list">
+        <span class="topic-chip">Data Governance Strategy</span>
+        <span class="topic-chip">AI Governance &amp; Risk</span>
+        <span class="topic-chip">Healthcare Data Leadership</span>
+        <span class="topic-chip">CDO Office Design</span>
+        <span class="topic-chip">Metadata &amp; Lineage Architecture</span>
+        <span class="topic-chip">OneTrust &amp; Privacy Governance</span>
+        <span class="topic-chip">Lean Governance Delivery</span>
+        <span class="topic-chip">Third-Party Data Risk</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left fade-up">
+        <div class="section-label">Contact</div>
+        <h2>Let's Talk About<br/>Your Data Challenge</h2>
+        <p>Whether you're building a governance program from scratch, evaluating tooling, navigating AI governance, or looking for advisory support — I'm happy to have a direct conversation about what you're facing.</p>
+        <div class="contact-items">
+          <a href="mailto:southsiderandy@gmail.com" class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <span class="contact-item-label">Email</span>
+              <span class="contact-item-value">southsiderandy@gmail.com</span>
+            </div>
+          </a>
+          <a href="tel:4049932934" class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.06 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <span class="contact-item-label">Phone</span>
+              <span class="contact-item-value">404.993.2934</span>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/randygodfrey" target="_blank" class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <span class="contact-item-label">LinkedIn</span>
+              <span class="contact-item-value">linkedin.com/in/randygodfrey</span>
+            </div>
+          </a>
+          <a href="https://github.com/southsiderandy" target="_blank" class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <span class="contact-item-label">GitHub</span>
+              <span class="contact-item-value">github.com/southsiderandy</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="availability">
+          <h3>Availability &amp; Engagement</h3>
+          <div class="avail-item">
+            <span class="avail-label">Status</span>
+            <span class="avail-badge">OPEN TO OPPORTUNITIES</span>
+          </div>
+          <div class="avail-item">
+            <span class="avail-label">Location</span>
+            <span class="avail-value">Remote — Panama / Atlanta</span>
+          </div>
+          <div class="avail-item">
+            <span class="avail-label">Engagement Types</span>
+            <span class="avail-value">W2  ·  1099  ·  Contract</span>
+          </div>
+          <div class="avail-item">
+            <span class="avail-label">Target Roles</span>
+            <span class="avail-value">Director  ·  VP  ·  CDO Advisory</span>
+          </div>
+          <div class="avail-item">
+            <span class="avail-label">Time Zone</span>
+            <span class="avail-value">EST / Panama Compatible</span>
+          </div>
+          <div class="avail-item">
+            <span class="avail-label">Industries</span>
+            <span class="avail-value">Healthcare  ·  Enterprise  ·  Manufacturing</span>
+          </div>
+        </div>
+        <div style="margin-top:1.5px; background:var(--cream); border:1px solid var(--gray-light); padding:2rem;">
+          <p style="font-size:0.82rem; color:var(--text-mid); line-height:1.7; margin-bottom:1rem;">
+            <strong style="color:var(--navy);">M.S. Industrial Engineering (Health Systems)</strong><br/>
+            Georgia Institute of Technology
+          </p>
+          <p style="font-size:0.82rem; color:var(--text-mid); line-height:1.7; margin-bottom:1rem;">
+            <strong style="color:var(--navy);">Certifications</strong><br/>
+            PMP  ·  PMI-ACP  ·  SAFe Certified Agilist  ·  Six Sigma Green Belt  ·  Oracle 8 DBA
+          </p>
+          <p style="font-size:0.82rem; color:var(--text-mid); line-height:1.7;">
+            <strong style="color:var(--navy);">Security Clearance</strong><br/>
+            Secret — US Air Force (Honorable Discharge)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Randy Godfrey. All rights reserved.</p>
+  <div class="footer-brand">Randy <span>Godfrey</span></div>
+  <p>Atlanta, GA  ·  404.993.2934</p>
+</footer>
+
+<script>
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
